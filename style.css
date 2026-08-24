@@ -1,0 +1,1239 @@
+/* ==========================================================================
+   ალოტროპია — Design System & Custom CSS Stylesheet
+   Modern, Colorful, Responsive & Fun for 7th Graders
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS Custom Variables & Root Setup
+   -------------------------------------------------------------------------- */
+:root {
+    /* Brand & Accent Colors */
+    --primary: #7C3AED;         /* Electric Violet */
+    --primary-light: #A78BFA;
+    --primary-dark: #5B21B6;
+    
+    --accent-pink: #EC4899;     /* Hot Pink */
+    --accent-cyan: #06B6D4;     /* Neon Cyan */
+    --accent-amber: #F59E0B;    /* Warm Amber */
+    --accent-green: #10B981;    /* Emerald Green */
+    --accent-red: #EF4444;      /* Flame Red */
+
+    /* Gradients */
+    --grad-hero: linear-gradient(135deg, #6366F1 0%, #A855F7 50%, #EC4899 100%);
+    --grad-diamond: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 50%, #EC4899 100%);
+    --grad-graphite: linear-gradient(135deg, #475569 0%, #334155 50%, #0F172A 100%);
+    --grad-oxygen: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 50%, #10B981 100%);
+    --grad-phosphorus: linear-gradient(135deg, #F59E0B 0%, #EF4444 50%, #DC2626 100%);
+    --grad-card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.95) 100%);
+
+    /* Backgrounds & Text */
+    --bg-main: #F8FAFC;
+    --bg-card: #FFFFFF;
+    --text-dark: #0F172A;
+    --text-muted: #475569;
+    --text-light: #94A3B8;
+
+    /* Shadows & Effects */
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 10px 25px -5px rgba(124, 58, 237, 0.12);
+    --shadow-lg: 0 20px 35px -10px rgba(0, 0, 0, 0.15);
+    --shadow-glow: 0 0 25px rgba(124, 58, 237, 0.35);
+
+    /* Fonts & Radii */
+    --font-family: 'Fredoka', 'Noto Sans Georgian', -apple-system, sans-serif;
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 28px;
+    --radius-full: 9999px;
+
+    /* Transitions */
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* --------------------------------------------------------------------------
+   2. Global Resets & Typography
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text-dark);
+}
+
+p {
+    color: var(--text-muted);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+    outline: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.gradient-text {
+    background: var(--grad-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+/* --------------------------------------------------------------------------
+   3. Badges, Buttons & UI Components
+   -------------------------------------------------------------------------- */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+    font-weight: 600;
+    background: rgba(124, 58, 237, 0.1);
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.badge-purple { background: rgba(124, 58, 237, 0.1); color: var(--primary); }
+.badge-cyan { background: rgba(6, 182, 212, 0.1); color: var(--accent-cyan); }
+.badge-amber { background: rgba(245, 158, 11, 0.1); color: var(--accent-amber); }
+.badge-pink { background: rgba(236, 72, 153, 0.1); color: var(--accent-pink); }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1.8rem;
+    border-radius: var(--radius-full);
+    font-size: 1rem;
+    font-weight: 700;
+    transition: var(--transition-bounce);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary {
+    background: var(--grad-hero);
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: var(--shadow-glow);
+}
+
+.btn-secondary {
+    background: #FFFFFF;
+    color: var(--primary);
+    border: 2px solid rgba(124, 58, 237, 0.2);
+}
+
+.btn-secondary:hover {
+    background: rgba(124, 58, 237, 0.05);
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.btn-cyan {
+    background: var(--grad-oxygen);
+    color: #FFFFFF;
+}
+
+.btn-cyan:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(6, 182, 212, 0.4);
+}
+
+.btn-amber {
+    background: var(--grad-phosphorus);
+    color: #FFFFFF;
+}
+
+.btn-amber:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
+}
+
+.btn-diamond {
+    background: var(--grad-diamond);
+    color: #FFFFFF;
+}
+
+.btn-diamond:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+}
+
+.btn-sm {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.875rem;
+}
+
+.btn-pulse {
+    animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(6, 182, 212, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+}
+
+/* --------------------------------------------------------------------------
+   4. Header & Navigation Bar
+   -------------------------------------------------------------------------- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    transition: var(--transition);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.logo-icon {
+    font-size: 1.8rem;
+    animation: floatAnim 3s ease-in-out infinite;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-link {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    transition: var(--transition);
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radius-sm);
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--primary);
+    background: rgba(124, 58, 237, 0.08);
+}
+
+.nav-link.highlight {
+    background: var(--grad-hero);
+    color: #FFFFFF;
+}
+
+.nav-link.highlight:hover {
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+}
+
+.sound-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #F1F5F9;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-bounce);
+}
+
+.sound-btn:hover {
+    background: var(--primary-light);
+    color: #FFFFFF;
+    transform: scale(1.1);
+}
+
+/* --------------------------------------------------------------------------
+   5. Hero Section
+   -------------------------------------------------------------------------- */
+.hero-section {
+    position: relative;
+    padding: 140px 0 90px;
+    background: radial-gradient(circle at 10% 20%, rgba(236, 72, 153, 0.06) 0%, rgba(124, 58, 237, 0.06) 50%, rgba(6, 182, 212, 0.06) 100%);
+    overflow: hidden;
+}
+
+.hero-bg-bubbles .bubble {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.5;
+    z-index: 0;
+}
+
+.bubble-1 { width: 300px; height: 300px; background: var(--accent-pink); top: -50px; left: -100px; animation: floatAnim 8s infinite alternate; }
+.bubble-2 { width: 350px; height: 350px; background: var(--primary-light); bottom: -100px; right: -50px; animation: floatAnim 10s infinite alternate-reverse; }
+.bubble-3 { width: 200px; height: 200px; background: var(--accent-cyan); top: 40%; right: 20%; animation: floatAnim 6s infinite alternate; }
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.hero-title {
+    font-size: 2.8rem;
+    margin-bottom: 1.2rem;
+    letter-spacing: -0.02em;
+}
+
+.hero-description {
+    font-size: 1.15rem;
+    margin-bottom: 1.8rem;
+    max-width: 580px;
+}
+
+.lego-analogy-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: #FFFFFF;
+    border: 2px dashed rgba(124, 58, 237, 0.3);
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.lego-icon {
+    font-size: 2.2rem;
+    animation: rotateWiggle 4s infinite ease-in-out;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Hero Mascot Card */
+.hero-mascot-card {
+    background: #FFFFFF;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    transition: var(--transition);
+    position: relative;
+}
+
+.hero-mascot-card:hover {
+    transform: translateY(-5px);
+}
+
+.mascot-header h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.2rem;
+}
+
+.mascot-header p {
+    font-size: 0.875rem;
+    margin-bottom: 1.2rem;
+}
+
+.mascot-display {
+    padding: 1.5rem 1rem;
+    background: var(--bg-main);
+    border-radius: var(--radius-md);
+    margin-bottom: 1.2rem;
+    position: relative;
+}
+
+.mascot-avatar {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    border-radius: 50%;
+    box-shadow: var(--shadow-md);
+}
+
+.mascot-emoji {
+    font-size: 3.5rem;
+    z-index: 2;
+    transition: var(--transition-bounce);
+}
+
+.mascot-aura {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: var(--grad-diamond);
+    opacity: 0.4;
+    filter: blur(8px);
+    z-index: 1;
+    animation: pulseAura 2s infinite alternate;
+}
+
+.mascot-controls {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.mascot-btn {
+    padding: 0.6rem 1.2rem;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: 0.875rem;
+    background: #F1F5F9;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+.mascot-btn.active {
+    background: var(--primary);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+.scroll-down-indicator {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.mouse-icon {
+    display: block;
+    width: 26px;
+    height: 42px;
+    border: 2px solid var(--text-light);
+    border-radius: 20px;
+    position: relative;
+}
+
+.wheel {
+    display: block;
+    width: 4px;
+    height: 8px;
+    background: var(--primary);
+    border-radius: 2px;
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: scrollWheel 1.5s infinite;
+}
+
+/* --------------------------------------------------------------------------
+   6. Sections & Cards General Styling
+   -------------------------------------------------------------------------- */
+.section {
+    padding: 90px 0;
+    position: relative;
+}
+
+.section-header {
+    max-width: 720px;
+    margin: 0 auto 3.5rem;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    margin-bottom: 0.8rem;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+}
+
+.cards-grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 2.2rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    transition: var(--transition);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.3rem 0.8rem;
+    border-radius: var(--radius-full);
+    background: #F1F5F9;
+    color: var(--text-dark);
+}
+
+.card-icon-container {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+}
+
+.card-text {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+/* --------------------------------------------------------------------------
+   7. Carbon Section Specifics
+   -------------------------------------------------------------------------- */
+.carbon-section {
+    background: #FFFFFF;
+}
+
+.card-diamond .card-icon-container { background: rgba(59, 130, 246, 0.1); color: #3B82F6; }
+.card-graphite .card-icon-container { background: rgba(71, 85, 105, 0.1); color: #475569; }
+
+.sparkle-diamond {
+    animation: sparkleAnim 2s infinite alternate;
+}
+
+@keyframes sparkleAnim {
+    0% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 2px #3B82F6); }
+    100% { transform: scale(1.15) rotate(10deg); filter: drop-shadow(0 0 12px #EC4899); }
+}
+
+.atom-visual-box {
+    background: var(--bg-main);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Diamond Pyramid Visual */
+.atom-pyramid {
+    position: relative;
+    height: 90px;
+    width: 140px;
+    margin: 0 auto;
+}
+
+.atom-pyramid .dot {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--grad-diamond);
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.6);
+}
+
+.atom-pyramid .d1 { top: 5px; left: 58px; }
+.atom-pyramid .d2 { top: 55px; left: 15px; }
+.atom-pyramid .d3 { top: 55px; left: 100px; }
+.atom-pyramid .d4 { top: 40px; left: 58px; z-index: 2; transform: scale(1.1); }
+.atom-pyramid .d5 { top: 70px; left: 58px; opacity: 0.7; }
+
+/* Graphite Layers Visual */
+.graphite-layers {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 10px 0;
+}
+
+.graphite-layers .layer {
+    height: 12px;
+    background: var(--grad-graphite);
+    border-radius: var(--radius-full);
+    position: relative;
+    animation: slideLayer 3s infinite ease-in-out alternate;
+}
+
+.layer-2 { animation-delay: 0.5s; }
+.layer-3 { animation-delay: 1s; }
+
+@keyframes slideLayer {
+    0% { transform: translateX(-15px); }
+    100% { transform: translateX(15px); }
+}
+
+.atom-caption {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-light);
+    display: block;
+    margin-top: 0.5rem;
+}
+
+/* Interactive Mini Games inside Cards */
+.interactive-mini-game {
+    background: rgba(124, 58, 237, 0.04);
+    border: 1px solid rgba(124, 58, 237, 0.15);
+    border-radius: var(--radius-md);
+    padding: 1.2rem;
+}
+
+.interactive-mini-game h4 {
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+}
+
+.interactive-mini-game p {
+    font-size: 0.85rem;
+    margin-bottom: 0.8rem;
+}
+
+.hit-result-message {
+    margin-top: 0.6rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    min-height: 24px;
+    color: var(--primary);
+}
+
+.canvas-wrapper {
+    position: relative;
+    margin-top: 0.5rem;
+}
+
+#pencilCanvas {
+    background: #FFFFFF;
+    border: 2px dashed #CBD5E1;
+    border-radius: var(--radius-sm);
+    width: 100%;
+    height: 110px;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.btn-clear {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(15, 23, 42, 0.7);
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.btn-clear:hover {
+    background: var(--accent-red);
+}
+
+/* --------------------------------------------------------------------------
+   8. Oxygen Section Specifics
+   -------------------------------------------------------------------------- */
+.oxygen-section {
+    background: #F0F9FF;
+}
+
+.card-o2 .card-icon-container { background: rgba(14, 165, 233, 0.1); color: #0EA5E9; }
+.card-o3 .card-icon-container { background: rgba(6, 182, 212, 0.1); color: #06B6D4; }
+
+.molecule-stage {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.molecule-o2, .molecule-o3 {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.atom.o-atom {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--grad-oxygen);
+    color: #FFFFFF;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.4);
+    animation: floatBounce 2.5s infinite ease-in-out alternate;
+}
+
+.molecule-o2 .o2 { animation-delay: 0.3s; }
+.molecule-o3 .o2 { animation-delay: 0.3s; }
+.molecule-o3 .o3 { animation-delay: 0.6s; }
+
+@keyframes floatBounce {
+    0% { transform: translateY(-5px); }
+    100% { transform: translateY(5px); }
+}
+
+/* Ozone Interactive Demo */
+.ozone-interactive-card {
+    background: #FFFFFF;
+    border-radius: var(--radius-lg);
+    padding: 2.2rem;
+    margin-top: 2.5rem;
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    border: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+.ozone-header h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.ozone-demo-screen {
+    position: relative;
+    height: 160px;
+    background: linear-gradient(180deg, #E0F2FE 0%, #BAE6FD 100%);
+    border-radius: var(--radius-md);
+    margin: 1.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    overflow: hidden;
+}
+
+.sun-source {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #D97706;
+}
+
+.uv-rays {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: absolute;
+    left: 100px;
+    right: 100px;
+}
+
+.uv-rays .ray {
+    height: 4px;
+    background: linear-gradient(90deg, #F59E0B 0%, #EF4444 100%);
+    border-radius: 2px;
+    animation: rayFlow 1.2s linear infinite;
+}
+
+@keyframes rayFlow {
+    0% { opacity: 0.3; transform: scaleX(0.8); }
+    50% { opacity: 1; transform: scaleX(1); }
+    100% { opacity: 0.3; transform: scaleX(0.8); }
+}
+
+.shield-barrier {
+    position: absolute;
+    left: 50%;
+    top: 10px;
+    bottom: 10px;
+    width: 24px;
+    background: var(--accent-cyan);
+    border-radius: var(--radius-full);
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-bounce);
+}
+
+.shield-tag {
+    position: absolute;
+    top: -25px;
+    white-space: nowrap;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+}
+
+.earth-target {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #0369A1;
+}
+
+.ozone-status {
+    font-weight: 700;
+    margin-top: 1rem;
+    font-size: 1.05rem;
+    color: var(--accent-cyan);
+}
+
+/* --------------------------------------------------------------------------
+   9. Phosphorus Section Specifics
+   -------------------------------------------------------------------------- */
+.phosphorus-section {
+    background: #FFFBEB;
+}
+
+.card-white-p .card-icon-container { background: rgba(16, 185, 129, 0.1); color: #10B981; }
+.card-red-p .card-icon-container { background: rgba(239, 68, 68, 0.1); color: #EF4444; }
+
+.p-visual-box {
+    background: #FFFFFF;
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    text-align: center;
+    margin-bottom: 1.2rem;
+    transition: var(--transition);
+}
+
+.p-atoms-cluster {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.p-dot {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--grad-phosphorus);
+    color: #FFFFFF;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Dark Mode Glow for White Phosphorus */
+.card-white-p.dark-glow {
+    background: #0F172A;
+    color: #FFFFFF;
+    box-shadow: 0 0 35px rgba(16, 185, 129, 0.6);
+}
+
+.card-white-p.dark-glow h3, 
+.card-white-p.dark-glow h4 {
+    color: #FFFFFF;
+}
+
+.card-white-p.dark-glow .card-text,
+.card-white-p.dark-glow p {
+    color: #94A3B8;
+}
+
+.card-white-p.dark-glow .p-visual-box {
+    background: #1E293B;
+}
+
+.card-white-p.dark-glow .p-dot {
+    background: #10B981;
+    box-shadow: 0 0 20px #10B981, 0 0 40px #10B981;
+    animation: pulseGreenGlow 1.5s infinite alternate;
+}
+
+@keyframes pulseGreenGlow {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.15); box-shadow: 0 0 30px #10B981, 0 0 60px #10B981; }
+}
+
+.match-box-demo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: center;
+    margin: 0.8rem 0;
+}
+
+.matchstick-btn {
+    background: #78350F;
+    color: #FEF3C7;
+    padding: 0.7rem 1.2rem;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: var(--transition-bounce);
+}
+
+.matchstick-btn:active {
+    transform: scale(0.95);
+}
+
+.match-flame {
+    font-size: 2.2rem;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: var(--transition-bounce);
+}
+
+.match-flame.active {
+    opacity: 1;
+    transform: scale(1.3);
+    animation: flameFlicker 0.4s infinite alternate;
+}
+
+@keyframes flameFlicker {
+    0% { transform: scale(1.2) rotate(-5deg); }
+    100% { transform: scale(1.4) rotate(5deg); }
+}
+
+.match-status-text {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent-amber);
+    min-height: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   10. Atom Constructor Section
+   -------------------------------------------------------------------------- */
+.constructor-section {
+    background: #FFFFFF;
+}
+
+.constructor-box {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    padding: 1.5rem;
+    overflow: hidden;
+}
+
+.constructor-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.preset-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.preset-btn {
+    padding: 0.6rem 1.1rem;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: 0.875rem;
+    background: #F1F5F9;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+.preset-btn:hover {
+    background: rgba(124, 58, 237, 0.1);
+    color: var(--primary);
+}
+
+.preset-btn.active {
+    background: var(--primary);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+.btn-shake {
+    background: #FEF3C7;
+    color: #D97706;
+}
+
+.btn-shake:hover {
+    background: #FDE68A;
+}
+
+.constructor-canvas-container {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #0F172A;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+#atomConstructorCanvas {
+    display: block;
+    width: 100%;
+    height: 420px;
+    cursor: grab;
+}
+
+#atomConstructorCanvas:active {
+    cursor: grabbing;
+}
+
+.canvas-overlay-info {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    right: 15px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+    color: #FFFFFF;
+    transition: var(--transition);
+}
+
+.canvas-overlay-info h4 {
+    color: #F8FAFC;
+    font-size: 1.1rem;
+    margin-bottom: 0.2rem;
+}
+
+.canvas-overlay-info p {
+    color: #94A3B8;
+    font-size: 0.9rem;
+}
+
+.constructor-footer-info {
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.info-pill {
+    display: inline-block;
+    background: #F1F5F9;
+    padding: 0.5rem 1.2rem;
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   11. Fun Facts Section
+   -------------------------------------------------------------------------- */
+.fun-facts-section {
+    background: radial-gradient(circle at 50% 50%, #F8FAFC 0%, #EEF2FF 100%);
+}
+
+.fact-card {
+    background: #FFFFFF;
+    border-radius: var(--radius-lg);
+    padding: 1.8rem 1.5rem;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    transition: var(--transition-bounce);
+    cursor: pointer;
+}
+
+.fact-card:hover {
+    transform: translateY(-8px) rotate(1deg);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-light);
+}
+
+.fact-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.fact-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.6rem;
+    color: var(--primary);
+}
+
+.fact-card p {
+    font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   12. Footer
+   -------------------------------------------------------------------------- */
+.footer {
+    background: #0F172A;
+    color: #94A3B8;
+    padding: 60px 0 30px;
+    border-top: 1px solid #1E293B;
+}
+
+.footer-logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin-bottom: 0.8rem;
+}
+
+.footer p {
+    color: #94A3B8;
+    margin-bottom: 1.5rem;
+}
+
+.footer-links a {
+    color: var(--primary-light);
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: #FFFFFF;
+}
+
+.copyright {
+    font-size: 0.85rem;
+    margin-top: 2rem;
+    opacity: 0.6;
+}
+
+/* --------------------------------------------------------------------------
+   13. Keyframe Animations
+   -------------------------------------------------------------------------- */
+@keyframes floatAnim {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes rotateWiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+}
+
+@keyframes pulseAura {
+    0% { transform: scale(0.9); opacity: 0.3; }
+    100% { transform: scale(1.15); opacity: 0.6; }
+}
+
+@keyframes scrollWheel {
+    0% { opacity: 1; transform: translate(-50%, 0); }
+    100% { opacity: 0; transform: translate(-50%, 18px); }
+}
+
+/* --------------------------------------------------------------------------
+   14. Media Queries & Responsive Breakdown
+   -------------------------------------------------------------------------- */
+@media (max-width: 992px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .hero-text-block {
+        margin: 0 auto;
+    }
+
+    .lego-analogy-card {
+        text-align: left;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .grid-2, .grid-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .constructor-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .preset-buttons {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none; /* Can be expanded or hidden on mobile */
+    }
+
+    .hero-title {
+        font-size: 2.1rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    #atomConstructorCanvas {
+        height: 320px;
+    }
+}

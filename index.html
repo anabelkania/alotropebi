@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ალოტროპია — ერთი ელემენტის სხვადასხვა ნიღაბი 🎭✨</title>
+    <meta name="description" content="საგანმანათლებლო და მხიარული ინტერაქტიული ვებგვერდი მე-7 კლასელებისთვის ალოტროპიის შესახებ.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+Georgian:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Navigation Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">🎭</span>
+                <span class="logo-text">ალოტროპია</span>
+            </a>
+            
+            <nav class="nav-menu" id="navMenu">
+                <a href="#hero" class="nav-link active">შესავალი</a>
+                <a href="#carbon" class="nav-link">ნახშირბადი</a>
+                <a href="#oxygen" class="nav-link">ჟანგბადი</a>
+                <a href="#phosphorus" class="nav-link">ფოსფორი</a>
+                <a href="#constructor" class="nav-link highlight">კონსტრუქტორი 🔬</a>
+                <a href="#fun-facts" class="nav-link">ფაქტები ✨</a>
+            </nav>
+
+            <button id="soundToggle" class="sound-btn" aria-label="ხმის ჩართვა/გამორთვა" title="ხმის ეფექტები">
+                <span class="sound-icon">🔊</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-bg-bubbles">
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+                <div class="bubble bubble-3"></div>
+                <div class="bubble bubble-4"></div>
+            </div>
+
+            <div class="container hero-content">
+                <div class="hero-text-block">
+                    <span class="badge hero-badge">🧪 ქიმიური თავგადასავალი</span>
+                    <h1 class="hero-title">
+                        ალოტროპია — <br>
+                        <span class="gradient-text">ერთი ელემენტის სხვადასხვა ნიღაბი!</span> 🎭✨
+                    </h1>
+                    <p class="hero-description">
+                        წარმოიდგინე, რომ ერთი და იგივე პერსონაჟი სრულიად სხვადასხვა კოსტიუმს ირგებს! 
+                        ქიმიაშიც ასეა: ერთი და იგივე ატომები სხვადასხვანაირად თუ დალაგდებიან, 
+                        სრულიად განსხვავებულ ნივთიერებას მივიღებთ!
+                    </p>
+
+                    <div class="lego-analogy-card">
+                        <div class="lego-icon">🧩</div>
+                        <div class="lego-text">
+                            <strong>ლეგოს ოქროს წესი:</strong>
+                            ერთნაირი ლეგოს კუბიკებით შეგიძლია ააგო როგორც მტკიცე ციხესიმაგრე, ისე რბილი სასრიალო. 
+                            ალოტროპია სწორედ ეს არის!
+                        </div>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="#carbon" class="btn btn-primary btn-bounce">
+                            <span>დაიწყე მოგზაურობა 🚀</span>
+                        </a>
+                        <a href="#constructor" class="btn btn-secondary">
+                            <span>ატომების კონსტრუქტორი 🔬</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Interactive Hero Mascot / Costume Switcher -->
+                <div class="hero-mascot-card">
+                    <div class="mascot-header">
+                        <h3>გაიცანი ნახშირბადის ატომი! ⚛️</h3>
+                        <p>დააჭირე ღილაკს და შეუცვალე კოსტიუმი:</p>
+                    </div>
+
+                    <div class="mascot-display" id="mascotDisplay">
+                        <div class="mascot-avatar" id="mascotAvatar">
+                            <span class="mascot-emoji" id="mascotEmoji">👑💎</span>
+                            <div class="mascot-aura" id="mascotAura"></div>
+                        </div>
+                        <h4 id="mascotRole">ალმასის სუპერგმირი</h4>
+                        <p id="mascotDesc">„მსოფლიოში ყველაზე მყარი ვარ და კაშკაშად ვბრწყინავ!“</p>
+                    </div>
+
+                    <div class="mascot-controls">
+                        <button class="mascot-btn active" data-role="diamond">💎 ალმასი</button>
+                        <button class="mascot-btn" data-role="graphite">✏️ გრაფიტი</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-down-indicator">
+                <a href="#carbon" aria-label="ჩამოწევა">
+                    <span class="mouse-icon">
+                        <span class="wheel"></span>
+                    </span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Element 1: Carbon Section -->
+        <section id="carbon" class="section carbon-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="badge badge-purple">სუპერვარსკვლავი ელემენტი</span>
+                    <h2 class="section-title">1. ნახშირბადი — ალმასი VS გრაფიტი 💎✏️</h2>
+                    <p class="section-subtitle">
+                        ორივე დამზადებულია ზუსტად ერთნაირი ნახშირბადის ატომებისგან. 
+                        ერთ-ერთი ყველაზე ძვირფასი და მყარია, მეორე კი — ფანქრის რბილი გული!
+                    </p>
+                </div>
+
+                <div class="cards-grid grid-2">
+                    <!-- Diamond Card -->
+                    <div class="card card-diamond">
+                        <div class="card-badge">👑 მეფე სიმტკიცეში</div>
+                        <div class="card-icon-container">
+                            <div class="sparkle-diamond">💎</div>
+                        </div>
+                        <h3>ალმასი</h3>
+                        <p class="card-text">
+                            ალმასში ატომები ერთმანეთს <strong>ძალიან მჭიდროდ, პირამიდისებურად</strong> ებღაუჭებიან! 
+                            ამიტომ ის დედამიწაზე ყველაზე მყარი ნივთიერებაა და ულამაზესად ირეკლავს სინათლეს.
+                        </p>
+                        
+                        <div class="atom-visual-box diamond-box">
+                            <div class="atom-pyramid">
+                                <span class="dot d1"></span>
+                                <span class="dot d2"></span>
+                                <span class="dot d3"></span>
+                                <span class="dot d4"></span>
+                                <span class="dot d5"></span>
+                            </div>
+                            <span class="atom-caption">მჭიდრო პირამიდული განლაგება</span>
+                        </div>
+
+                        <!-- Interactive Diamond Hardness Test -->
+                        <div class="interactive-mini-game">
+                            <h4>🔨 სიმტკიცის ტესტი!</h4>
+                            <p>დააჭირე ჩაქუჩს ალმასზე დასარტყმელად:</p>
+                            <button id="hitDiamondBtn" class="btn btn-sm btn-diamond">
+                                🔨 დაარტყი ჩაქუჩი!
+                            </button>
+                            <div id="diamondHitResult" class="hit-result-message">
+                                დააჭირე ღილაკს ტესტის დასაწყებად!
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Graphite Card -->
+                    <div class="card card-graphite">
+                        <div class="card-badge">✏️ მხატვრის საიდუმლო</div>
+                        <div class="card-icon-container">
+                            <div class="pencil-icon">✏️</div>
+                        </div>
+                        <h3>გრაფიტი</h3>
+                        <p class="card-text">
+                            გრაფიტში ატომები <strong>ფურცლებივით ფენებად</strong> არიან დალაგებული. 
+                            ეს ფენები ერთმანეთზე მარტივად სრიალებენ, სწორედ ამიტომ ტოვებს ფანქარი კვალს ქაღალდზე!
+                        </p>
+
+                        <div class="atom-visual-box graphite-box">
+                            <div class="graphite-layers">
+                                <div class="layer layer-1"><span></span><span></span><span></span></div>
+                                <div class="layer layer-2"><span></span><span></span><span></span></div>
+                                <div class="layer layer-3"><span></span><span></span><span></span></div>
+                            </div>
+                            <span class="atom-caption">სრიალა ფენობრივი განლაგება</span>
+                        </div>
+
+                        <!-- Interactive Pencil Pad -->
+                        <div class="interactive-mini-game">
+                            <h4>🎨 გამოსცადე გრაფიტის ფანქარი!</h4>
+                            <p>გაატარე მაუსი/თითი დაფაზე და დატოვე კვალი:</p>
+                            <div class="canvas-wrapper">
+                                <canvas id="pencilCanvas" width="300" height="110"></canvas>
+                                <button id="clearPencilCanvas" class="btn-clear" title="წაშლა">🗑️ წაშლა</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Element 2: Oxygen Section -->
+        <section id="oxygen" class="section oxygen-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="badge badge-cyan">სიცოცხლის ელემენტი</span>
+                    <h2 class="section-title">2. ჟანგბადი — O₂ VS ოზონი O₃ 🌬️🛡️</h2>
+                    <p class="section-subtitle">
+                        ჟანგბადის ატომებს უყვართ ჯგუფურად ყოფნა! 
+                        წყვილებად შეკრულნი სიცოცხლეს გვაძლევენ, ხოლო სამეულებად — დედამიწის ფარს ქმნიან!
+                    </p>
+                </div>
+
+                <div class="cards-grid grid-2">
+                    <!-- O2 Card -->
+                    <div class="card card-o2">
+                        <div class="card-badge">💨 რასაც ვსუნთქავთ</div>
+                        <div class="card-icon-container">
+                            <div class="breathe-icon">🌬️</div>
+                        </div>
+                        <h3>ჩვეულებრივი ჟანგბადი (O₂)</h3>
+                        <p class="card-text">
+                            შედგება <strong>2 ჟანგბადის ატომისგან</strong>. ის უხილავი და უსუნოა. 
+                            ყოველი ჩასუნთქვისას სწორედ ამ 2-ატომიან მეგობრებს ვიღებთ!
+                        </p>
+
+                        <div class="molecule-stage">
+                            <div class="molecule-o2">
+                                <div class="atom o-atom o1">O</div>
+                                <div class="atom o-atom o2">O</div>
+                            </div>
+                        </div>
+                        <span class="atom-caption">2-ატომიანი განუყრელი წყვილი</span>
+                    </div>
+
+                    <!-- Ozone O3 Card -->
+                    <div class="card card-o3">
+                        <div class="card-badge">🛡️ დედამიწის მზის სათვალე</div>
+                        <div class="card-icon-container">
+                            <div class="shield-icon">🕶️</div>
+                        </div>
+                        <h3>ოზონი (O₃)</h3>
+                        <p class="card-text">
+                            შედგება <strong>3 ჟანგბადის ატომისგან</strong>. აქვს ჭექა-ქუხილის შემდგომი სპეციფიკური სუნი. 
+                            ის მაღლა ცაში ქმნის დამცავ შრეს, რომელიც მზის მავნე სხივებს აკავებს!
+                        </p>
+
+                        <div class="molecule-stage">
+                            <div class="molecule-o3">
+                                <div class="atom o-atom o1">O</div>
+                                <div class="atom o-atom o2">O</div>
+                                <div class="atom o-atom o3">O</div>
+                            </div>
+                        </div>
+                        <span class="atom-caption">3-ატომიანი სუპერგმირული სამეული</span>
+                    </div>
+                </div>
+
+                <!-- Interactive Ozone Shield Demo -->
+                <div class="ozone-interactive-card">
+                    <div class="ozone-header">
+                        <h3>☀️ მზის სხივების ტესტერი: გააქტიურე ოზონის ფარი! 🛡️</h3>
+                        <p>ნახე, როგორ იცავს O₃ სამეული დედამიწას მზის მავნე ულტრაიისფერი სხივებისგან:</p>
+                    </div>
+
+                    <div class="ozone-demo-screen">
+                        <div class="sun-source">☀️ მზე</div>
+                        <div class="uv-rays" id="uvRays">
+                            <div class="ray r1"></div>
+                            <div class="ray r2"></div>
+                            <div class="ray r3"></div>
+                        </div>
+                        <div class="shield-barrier" id="shieldBarrier">
+                            <span class="shield-tag">🛡️ ოზონის შრე (O₃)</span>
+                        </div>
+                        <div class="earth-target">🌍 დედამიწა (ჩვენ!)</div>
+                    </div>
+
+                    <div class="ozone-controls">
+                        <button id="toggleShieldBtn" class="btn btn-cyan btn-pulse">
+                            🛡️ ოზონის ფარის ჩართვა / გამორთვა
+                        </button>
+                        <div id="ozoneStatusText" class="ozone-status">
+                            ფარი აქტიურია! მავნე სხივები დედამიწამდე ვერ აღწევენ! ✨
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Element 3: Phosphorus Section -->
+        <section id="phosphorus" class="section phosphorus-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="badge badge-amber">მანათობელი და ფეთქებადი</span>
+                    <h2 class="section-title">3. ფოსფორი — თეთრი VS წითელი 💡🔥</h2>
+                    <p class="section-subtitle">
+                        ერთი და იგივე ფოსფორის ატომები: ერთ-ერთი სიბნელეში ანათებს და საშიშია, 
+                        მეორე კი მშვიდად ცხოვრობს ასანთის ყუთზე!
+                    </p>
+                </div>
+
+                <div class="cards-grid grid-2">
+                    <!-- White Phosphorus Card -->
+                    <div class="card card-white-p" id="whitePCard">
+                        <div class="card-badge">🟢 სიბნელის მანათობელი</div>
+                        <div class="card-icon-container">
+                            <div class="glow-icon">💡</div>
+                        </div>
+                        <h3>თეთრი ფოსფორი</h3>
+                        <p class="card-text">
+                            ძალიან აქტიურია და ჰაერზე თვითონვე ინთება! 
+                            ხოლო სიბნელეში საიდუმლო ნეონ-მწვანე შუქით ანათებს.
+                        </p>
+
+                        <div class="p-visual-box white-p-glow">
+                            <div class="p-atoms-cluster">
+                                <span class="p-dot p1">P</span>
+                                <span class="p-dot p2">P</span>
+                                <span class="p-dot p3">P</span>
+                                <span class="p-dot p4">P</span>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Dark Mode Toggle -->
+                        <div class="interactive-mini-game">
+                            <h4>🌙 ჩააქრე შუქი!</h4>
+                            <p>დააჭირე ღილაკს, რომ ნახო როგორ ანათებს თეთრი ფოსფორი სიბნელეში:</p>
+                            <button id="toggleDarkGlowBtn" class="btn btn-amber">
+                                🌙 შუქის ჩაქრობა
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Red Phosphorus Card -->
+                    <div class="card card-red-p">
+                        <div class="card-badge">🔴 ასანთის მეგობარი</div>
+                        <div class="card-icon-container">
+                            <div class="match-icon">🪵</div>
+                        </div>
+                        <h3>წითელი ფოსფორი</h3>
+                        <p class="card-text">
+                            მშვიდი და უსაფრთხოა! ის წასმულია ასანთის ყუთის გვერდზე. 
+                            როცა ასანთის ღერს გაჰკრავ, ხახუნისგან წარმოქმნილი სითბო ცეცხლს ანთებს!
+                        </p>
+
+                        <div class="p-visual-box red-p-chain">
+                            <div class="p-chain-dots">
+                                <span>P</span>—<span>P</span>—<span>P</span>—<span>P</span>—<span>P</span>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Match Striker -->
+                        <div class="interactive-mini-game">
+                            <h4>🔥 გაკარი ასანთი!</h4>
+                            <p>დააჭირე ასანთის ღერს ცეცხლის გასაჩენად:</p>
+                            <div class="match-box-demo">
+                                <button id="strikeMatchBtn" class="matchstick-btn">
+                                    🪵 ასანთის ღერი (დააჭირე!)
+                                </button>
+                                <div id="matchFlame" class="match-flame">🔥</div>
+                            </div>
+                            <div id="matchStatus" class="match-status-text">
+                                გაკარი ასანთი ყუთის გვერდზე!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interactive Atom Constructor -->
+        <section id="constructor" class="section constructor-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="badge badge-pink">ვიზუალური სათამაშო</span>
+                    <h2 class="section-title">4. 🔬 ატომების ინტერაქტიული კონსტრუქტორი</h2>
+                    <p class="section-subtitle">
+                        გახდი ატომების არქიტექტორი! აირჩიე რეჟიმი და უყურე, როგორ გარდაიქმნებიან 
+                        ატომები ალმასად, გრაფიტად, ჟანგბადად ან ოზონად!
+                    </p>
+                </div>
+
+                <div class="constructor-box">
+                    <div class="constructor-toolbar">
+                        <div class="preset-buttons">
+                            <button class="preset-btn active" data-preset="diamond">💎 დაალაგე მჭიდროდ ➔ ალმასი</button>
+                            <button class="preset-btn" data-preset="graphite">✏️ დაალაგე ფენებად ➔ გრაფიტი</button>
+                            <button class="preset-btn" data-preset="o2">💨 დაალაგე 2-2-ად ➔ ჟანგბადი O₂</button>
+                            <button class="preset-btn" data-preset="o3">🛡️ დაალაგე 3-3-ად ➔ ოზონი O₃</button>
+                            <button class="preset-btn" data-preset="whiteP">🟢 დაალაგე კლასტერებად ➔ ფოსფორი</button>
+                        </div>
+
+                        <div class="toolbar-actions">
+                            <button id="shakeAtomsBtn" class="btn btn-sm btn-shake" title="აშალე ატომები">
+                                🎲 აშალე ატომები!
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Canvas Area -->
+                    <div class="constructor-canvas-container">
+                        <canvas id="atomConstructorCanvas" width="800" height="420"></canvas>
+                        <div class="canvas-overlay-info" id="canvasOverlayInfo">
+                            <h4 id="constructorStateTitle">💎 ალმასის მჭიდრო სტრუქტურა</h4>
+                            <p id="constructorStateDesc">ატომები მჭიდროდ ებღაუჭებიან ერთმანეთს და ქმნიან ურღვევ პირამიდულ კრისტალს!</p>
+                        </div>
+                    </div>
+
+                    <div class="constructor-footer-info">
+                        <div class="info-pill">💡 <strong>რჩევა:</strong> დააჭირე სხვადასხვა ღილაკს და დააკვირდი ატომების მოძრაობას!</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Fun Facts -->
+        <section id="fun-facts" class="section fun-facts-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="badge badge-purple">იცოდი თუ არა?</span>
+                    <h2 class="section-title">✨ საინტერესო ფაქტები ალოტროპიაზე</h2>
+                    <p class="section-subtitle">
+                        დააჭირე ბარათებს და აღმოაჩინე ქიმიური საიდუმლოებები!
+                    </p>
+                </div>
+
+                <div class="cards-grid grid-4">
+                    <div class="fact-card">
+                        <div class="fact-icon">✏️ 👑</div>
+                        <h3>ფანქარი და გვირგვინი</h3>
+                        <p>
+                            შენი ფანქრის გული და სამეფო გვირგვინის ბრილიანტი ზუსტად ერთნაირი ნახშირბადის ატომებისგან შედგება!
+                        </p>
+                    </div>
+
+                    <div class="fact-card">
+                        <div class="fact-icon">🌩️ 🌬️</div>
+                        <h3>ჭექა-ქუხილის სუნი</h3>
+                        <p>
+                            ჭექა-ქუხილის შემდეგ ჰაერში რომ განსაკუთრებულ სუფთა სუნს გრძნობ, ეს ელვის მიერ წარმოქმნილი ოზონის (O₃) სუნია!
+                        </p>
+                    </div>
+
+                    <div class="fact-card">
+                        <div class="fact-icon">🧱 🏰</div>
+                        <h3>ლეგოს ჯადოქრობა</h3>
+                        <p>
+                            ალოტროპია ლეგოს ჰგავს: ერთნაირი კუბიკებით შეგიძლია ააგო როგორც მტკიცე ციხესიმაგრე, ისე სასრიალო!
+                        </p>
+                    </div>
+
+                    <div class="fact-card">
+                        <div class="fact-icon">📦 🔥</div>
+                        <h3>ასანთის საიდუმლო</h3>
+                        <p>
+                            ასანთის ყუთის გვერდზე წითელი ფოსფორია — ის უსაფრთხოა, თეთრი ფოსფორი კი ჰაერზეც თვითონ ინთება!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content text-center">
+            <div class="footer-logo">
+                <span>🎭 ალოტროპია — მე-7 კლასი</span>
+            </div>
+            <p>შექმნილია სიყვარულით და ინტერესით ქიმიის მოყვარული მოსწავლეებისთვის! 🚀🧪</p>
+            <div class="footer-links">
+                <a href="#hero">ზემოთ ასვლა ⬆️</a>
+            </div>
+            <p class="copyright">© 2026 ალოტროპიის სასწავლო პორტალი</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
